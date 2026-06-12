@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Real 18 Años</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Montserrat:wght@300;500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET GENERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* --- FONDO DE LA PANTALLA (Flexbox Principal) --- */
+        body {
+            background: radial-gradient(circle, #102a45 0%, #051321 100%); /* Degradado profundo azul real */
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- TARJETA DE INVITACIÓN (Posición Relativa) --- */
+        .tarjeta-real {
+            background-color: #fbf9f3; /* Blanco pergamino real */
+            width: 100%;
+            max-width: 480px;
+            position: relative; /* Clave para posicionar las esquinas absolutas */
+            padding: 50px 30px;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 2px solid #c5a059;
+        }
+
+        /* --- MARCO DORADO INTERNO (Posición Absoluta) --- */
+        .tarjeta-real::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid #c5a059;
+            pointer-events: none;
+        }
+
+        /* Esquinas ornamentales con posiciones absolutas */
+        .esquina {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            border: 3px solid #c5a059;
+        }
+        .e-top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+        .e-top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+        .e-bot-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+        .e-bot-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+        /* --- CONTENIDO DE LA TARJETA (Flexbox Vertical) --- */
+        .contenido {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: #1c2833;
+        }
+
+        /* Monograma / Escudo Real */
+        .escudo-real {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 3.5rem;
+            color: #c5a059;
+            line-height: 1;
+            margin-bottom: 5px;
+            position: relative;
+        }
+        
+        .corona {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: -10px;
+        }
+
+        .pase-real {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            color: #b38f43;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.2rem;
+            color: #0b1d3a;
+            margin-bottom: 15px;
+        }
+
+        .leyenda {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #555;
+            max-width: 85%;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .nombre-honor {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #b38f43;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* --- CONTENEDOR DE DATOS (Flexbox Horizontal) --- */
+        .bloque-datos {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            border-top: 1px solid #e5d8b3;
+            border-bottom: 1px solid #e5d8b3;
+            padding: 15px 0;
+            margin-bottom: 35px;
+        }
+
+        .dato {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .dato span {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dato p {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #0b1d3a;
+        }
+
+        /* --- BOTÓN DE ENLACE A DRIVE --- */
+        .boton-gala {
+            display: inline-block;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            background-color: #0b1d3a;
+            color: #fbf9f3;
+            padding: 15px 35px;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border: 1px solid #c5a059;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            z-index: 5; /* Asegura que sea clickeable por encima de los marcos */
+        }
+
+        .boton-gala:hover {
+            background-color: #c5a059;
+            color: #0b1d3a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(197, 160, 89, 0.4);
+        }
+
+        /* --- FUNCIÓN RESPONSIVE (Ajustes para celulares) --- */
+        @media (max-width: 480px) {
+            .tarjeta-real {
+                padding: 40px 20px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .nombre-honor {
+                font-size: 1.6rem;
+            }
+
+            .bloque-datos {
+                flex-direction: column; /* Cambia de horizontal a vertical en pantallas chicas */
+                gap: 15px;
+                padding: 20px 0;
+            }
+
+            .boton-gala {
+                width: 100%;
+                text-align: center;
+                padding: 14px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta-real">
+        <div class="esquina e-top-left"></div>
+        <div class="esquina e-top-right"></div>
+        <div class="esquina e-bot-left"></div>
+        <div class="esquina e-bot-right"></div>
+
+        <div class="contenido">
+            
+            <div class="escudo-real">
+                <span class="corona">👑</span>
+                ER
+            </div>
+            
+            <p class="pase-real">Royal Invitation</p>
+            
+            <h1>Mis 18 Años</h1>
+            
+            <p class="leyenda">Tenemos el agrado de invitarle a la gala formal en celebración del decimoctavo cumpleaños de</p>
+            
+            <div class="nombre-honor">Su Nombre Aquí</div>
+            
+            <div class="bloque-datos">
+                <div class="dato">
+                    <span>Fecha</span>
+                    <p>Sábado 14 Nov</p>
+                </div>
+                <div class="dato">
+                    <span>Horario</span>
+                    <p>22:00 Horas</p>
+                </div>
+                <div class="dato">
+                    <span>Lugar</span>
+                    <p>Palacio Real Imperial</p>
+                </div>
+            </div>
+
+            <a href="https://forms.gle/oYQgZ2nxmBBjWsPS8
+" target="_blank" class="boton-gala">
+                R.S.V.P. / Confirmar Asistencia
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
